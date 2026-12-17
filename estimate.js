@@ -14,7 +14,7 @@ function updateEstimate() {
   const fieldArea = 2580 * (1 + waste / 100);
   const bundles = Math.ceil(fieldArea / 33.33);
   const field = Math.round(bundles * bundle);
-  const materials = field + 750 + 1050 + 1350 + 1300 + 1050;
+  const materials = field + 750 + 1050 + 1350 + 1050;
   const work = Math.round(roofing);
   const labor = work + Math.round(employer);
   const subtotal = materials + labor;
