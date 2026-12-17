@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>1789 Marich Way · Roof estimate</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="estimate.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar"><strong>Genesis Craftsmen</strong><button id="print">Print / PDF</button></div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div class="label">Remote roof estimate &nbsp; / &nbsp; Dec 17, 2026</div>
+    <h1>1789 Marich Way</h1>
+    <div class="location">Mountain View, CA 94040 · One story</div>
+  </div>
+  <nav aria-label="Report sections">
+    <a href="#roof">Roof</a><a href="#pay">Pay rates</a><a href="#bid">Job costs</a><a href="#scope">Scope</a>
+  </nav>
+  <section id="roof" class="overview">
+    <figure>
+      <div class="photo">
+        <img src="roof.png" alt="City aerial with solar panels on the back center roof, a small rear gable at left and the white low-slope section at right" width="840" height="744">
+        <div id="zones" aria-hidden="true">
+          <div class="zone main"></div><div class="zone low"></div>
+          <b class="pin a">A</b><b class="pin b">B</b>
+        </div>
+        <button id="layer" aria-pressed="true" aria-controls="zones">Hide outlines</button>
+      </div>
+      <figcaption>City of Mountain View · Spring 2025 · Street at top</figcaption>
+    </figure>
+    <div class="measure">
+      <div class="label">Estimated roof surface</div>
+      <h2>2,910 <small>sq ft</small></h2>
+      <p>29.1 roofing squares before waste</p>
+      <div class="zoneRow"><b class="pin">A</b><div><strong>House &amp; garage</strong><br>Mostly 4:12 pitch</div><strong>2,580 sq ft</strong></div>
+      <div class="zoneRow"><b class="pin b">B</b><div><strong>Rear low slope</strong><br>About 1:12 pitch</div><strong>330 sq ft</strong></div>
+      <p class="note">Price B separately as a low-slope system. Confirm whether the owner wants this section replaced.</p>
+    </div>
+  </section>
+  <details>
+    <summary>How accurate is the 2,773 sq ft footprint?</summary>
+    <p>The city’s building polygon measures 2,773 sq ft from above. Tracing the visible edges on a scaled city aerial gave roughly 2,800 sq ft. The two agree within about 1%. They may share source imagery, so that difference is not an error guarantee.</p>
+    <p>The front edge spans about 71 ft and maximum depth is about 44 ft. The rear white section is roughly 26.4 × 12.4 ft. The footprint already follows the visible eaves and includes the attached garage. The small detached structure is excluded.</p>
+    <p>Fitting planes to the 2020 USGS laser survey gave about 3.8–3.9 inches of rise per foot on several main faces and 0.9 on the white section. Rounded pitches allow for local variation, including the small gable. Trees obscure part of the rear edge.</p>
+    <p>For pricing, 2,446 × 1.054 ≈ 2,580 sq ft on A and 327 × 1.0035 ≈ 330 sq ft on B. Both are rounded. The solar footprint stays in the area because the roof underneath also needs replacement. Confirm the eaves, overlaps, transitions and current condition before ordering.</p>
+  </details>
+  <section id="pay">
+    <div class="label">Two ways to price the work</div>
+    <h2>What to ask for</h2>
+    <div class="pair">
+      <article>
+        <h3>Experienced roofer on payroll</h3>
+        <div class="price">$40<span> / hour</span></div>
+        <p>Ask for <strong>$38–$42/hr</strong> as a skilled installer. If supervising the crew and handling layout and flashing, ask for <strong>$45–$49/hr</strong>. A helper could target $29–$33/hr.</p>
+        <p>At $40/hr, one 8-hour day pays <strong>$320</strong>. Five such days pay <strong>$1,600 gross</strong> for one person. Overtime is extra when applicable.</p>
+      </article>
+      <article>
+        <h3>Licensed roofer’s customer price</h3>
+        <div class="price" id="quote">$28,000</div>
+        <p>Both roof sections, one tear-off layer and standard flashing. Allow <strong>$26,000–$32,000</strong> before solar under the initial assumptions. The initial target is $9.62 per sq ft.</p>
+        <p>With solar removal and reset, budget <strong id="total">$32,200</strong>. The initial combined range is $29,500–$37,000 before repairs.</p>
+      </article>
+    </div>
+    <p><strong>Confirm who is hiring.</strong> California requires a contractor’s license to bid this permitted reroof, including as an independent roofing subcontractor. A worker without one can negotiate wages as an employee of the licensed contractor. A labor-only invoice or another company’s license does not cover an independent bid.</p>
+    <blockquote>“I’m available for the reroof. Are you hiring me on payroll, with workers’ comp and equipment covered? My installer rate is $40 an hour. How many days can you commit to, and when is payday?”</blockquote>
+    <p class="minor">Local benchmark · 2025 BLS roofer wages for San Jose–Sunnyvale–Santa Clara equate to about $36.85/hr at the median, $39.49 at the 75th percentile and $49.54 at the 90th, using 2,080 hours a year. The asks above are negotiation targets.</p>
+  </section>
+  <section id="bid">
+    <div class="label">Licensed contractor’s worksheet</div>
+    <h2>Build the bid</h2>
+    <p>Adjust the assumptions to test supplier prices and crew time. Changes stay on this device until refresh. The crew average includes the installer.</p>
+    <form id="inputs">
+      <label>Shingle waste (%)<input name="waste" type="number" inputmode="decimal" min="0" max="50" step="any" value="10" required></label>
+      <label>Price per bundle ($)<input name="bundle" type="number" inputmode="decimal" min="1" max="300" step="any" value="50" required></label>
+      <label>8-hour crew days<input name="days" type="number" inputmode="decimal" min="1" max="30" step="any" value="5" required></label>
+      <label>Avg. wage ($/hr)<input name="wage" type="number" inputmode="decimal" min="1" max="300" step="any" value="37" required></label>
+      <label>Payroll burden (%)<input name="burden" type="number" inputmode="decimal" min="0" max="200" step="any" value="50" required></label>
+      <label>Solar reset ($)<input name="solar" type="number" inputmode="decimal" min="0" max="50000" step="any" value="4200" required></label>
+      <button type="reset">Reset estimates</button>
+    </form>
+    <p id="error" role="alert" hidden>Check the highlighted inputs. Totals show the last valid estimate.</p>
+    <div class="costs" aria-live="polite">
+      <h3>Materials &amp; delivery</h3>
+      <dl>
+        <dt>Architectural field shingles<small id="qty">86 bundles · 28.38 squares with waste</small></dt><dd id="field">$4,300</dd>
+        <dt>Starter strips and ridge caps</dt><dd>$750</dd>
+        <dt>Underlayment and leak barriers</dt><dd>$1,050</dd>
+        <dt>Roof metal, flashings, vents and fasteners</dt><dd>$1,350</dd>
+        <dt>Rear membrane system<small>Base, cap, primer and transition materials</small></dt><dd>$1,300</dd>
+        <dt>Estimated sales tax and delivery</dt><dd>$1,050</dd>
+        <dt class="sum">Materials total</dt><dd class="sum" id="materials">$9,800</dd>
+      </dl>
+      <h3>Labor &amp; other costs</h3>
+      <dl>
+        <dt>Crew wages<small id="hours">4 workers · 160 person-hours</small></dt><dd id="wages">$5,920</dd>
+        <dt>Payroll taxes, workers’ comp and benefits</dt><dd id="load">$2,960</dd>
+        <dt class="sum">Total labor cost</dt><dd class="sum" id="labor">$8,880</dd>
+        <dt>Hauling, disposal and site protection</dt><dd>$1,500</dd>
+        <dt>Permit and inspection allowance</dt><dd>$820</dd>
+        <dt class="sum">Direct roof cost</dt><dd class="sum" id="direct">$21,000</dd>
+        <dt>Overhead and profit<small>25% of the roofing sale price</small></dt><dd id="margin">$7,000</dd>
+        <dt class="sum">Roof bid before solar</dt><dd class="sum" id="base">$28,000</dd>
+        <dt>Solar specialist at cost</dt><dd id="pv">$4,200</dd>
+        <dt class="grand">Total with solar</dt><dd class="grand" id="all">$32,200</dd>
+      </dl>
+    </div>
+    <p class="minor">Budget allowances only. Field shingles assume 33.33 sq ft per bundle, rounded up. Waste applies to section A only. Check membrane lap widths and roll layout for B. Confirm tax, permit fees, actual insurance costs and supplier pricing. Labor assumes straight time. Add overtime separately if needed.</p>
+    <details>
+      <summary>How the crew hours break down</summary>
+      <p>Baseline for four workers over five 8-hour days, with solar handled separately. Allow 40 person-hours for setup, tear-off and loading, 24 for deck prep and dry-in, 56 for shingles and caps, 16 for the low-slope system and 24 for flashing, vents and cleanup. Total 160 person-hours. Inspection and solar scheduling may extend the calendar.</p>
+    </details>
+  </section>
+  <section id="scope">
+    <div class="label">Before committing to a price</div>
+    <h2>Scope to confirm</h2>
+    <ul>
+      <li><strong>Solar.</strong> The aerial appears to show 16 panels. Get the installer’s written price for removal, storage, new mounting seals, reinstallation and testing. Allow $3,500–$5,000. Check ownership and warranty terms.</li>
+      <li><strong>Openings.</strong> Allow for flashing at two apparent skylights, one chimney, vents and pipe boots. Confirm counts and dimensions. Price replacement skylights and masonry repairs separately.</li>
+      <li><strong>Rear roof.</strong> Confirm the white section’s use, substrate, drainage and tie-in to the main roof. Its estimated 1:12 pitch is below the usual asphalt shingle minimum. Verify underlayment details on any main faces below 4:12.</li>
+      <li><strong>Tear-off.</strong> Assume one existing layer and sound decking. Agree on unit prices per extra square removed, per sheet of decking and per foot of fascia before work starts. Structural repairs are excluded.</li>
+      <li><strong>Remote verification.</strong> Request existing roof plans or the solar layout, ground-level photos of all four sides, attic photos if available, and a view of driveway access. Confirm permits, inspections, protection and disposal with the licensed contractor.</li>
+    </ul>
+  </section>
+  <details class="sources">
+    <summary>Sources &amp; assumptions</summary>
+    <p>City of Mountain View · <a href="https://maps.mountainview.gov/arcgis/rest/services/Public/BuildingFootprint/FeatureServer/0/query?objectIds=4913&amp;outFields=BLDGHEIGHT&amp;f=pjson">Building polygon</a> · <a href="https://maps.mountainview.gov/arcgis/rest/services/Aerial_2025_Spring_SID/ImageServer/exportImage?bbox=6097475,1968698,6097580,1968791&amp;size=840,744&amp;format=png&amp;f=image">Spring aerial</a> · <a href="https://portal.opentopography.org/usgsDataset?dsid=CA_SantaClaraCounty_2020">USGS 2020 laser survey</a> · <a href="https://www.zillow.com/homedetails/1789-Marich-Way-Mountain-View-CA-94040/19524468_zpid/">Property features</a></p>
+    <p>Labor · <a href="https://www.onetonline.org/link/localwages/47-2181.00?st=CA">BLS local wages via O*NET</a> · <a href="https://cslb.ca.gov/contractors/applicants/Contractors_License/No_Exam_Application/Before_Applying_For_License.aspx">CSLB licensing rules</a> · <a href="https://www.dir.ca.gov/dlse/DLSEManual/dlse_enfcmanual.pdf#page=122">California worker classification</a> · <a href="https://www.dir.ca.gov/t8/11160.html">Construction wages and hours</a></p>
+    <p>Pricing references · <a href="https://hamilton-exteriors.com/blog/roof-replacement-cost-mountain-view">Mountain View roof costs</a> · <a href="https://pacificedgepower.com/blog/solar-removal-reinstall-roof-replacement">Bay Area solar reset</a> · <a href="https://www.homedepot.com/b/Building-Materials-Roofing-Roof-Shingles/3333-sq-ft/N-5yc1vZc5rbZ1z1v7at">Shingle coverage</a> · <a href="https://www.homedepot.com/p/100031918">Membrane cap sheet</a></p>
+    <p>Specifications · <a href="https://developmentpermits.mountainview.gov/about-permits/same-day-permits">City reroof permits</a> · <a href="https://developmentpermits.mountainview.gov/about-permits/fees/building-fees">City fees</a> · <a href="https://www.gaf.com/en-us/document-library/documents/technical-bulletins-%26-notes/r-127-shingle-application-on-low-slopes.pdf">GAF low-slope guidance</a></p>
+    <p>Costs, work hours, margin and rate recommendations are modeled for this property. Obtain current quotes for materials, solar and labor before issuing a contract.</p>
+  </details>
+</main>
+<footer class="wrap">1789 Marich Way &nbsp; / &nbsp; Planning estimate · No site inspection</footer>
+</body>
+</html>

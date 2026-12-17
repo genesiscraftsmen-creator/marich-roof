@@ -1,0 +1,132 @@
+:root {
+  --ink: #162d34;
+  --muted: #4d6469;
+  --teal: #08695f;
+  --line: #cedbd7;
+  --paper: #f8f8f3;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* {box-sizing:border-box}
+body,figure,dl,h1,h2,h3,p {margin:0}
+.wrap {width:min(94%,1000px);margin:auto;padding:0 14px}
+header {background:var(--ink);color:white}
+.bar,nav,.zoneRow {display:flex;align-items:center;justify-content:space-between}
+.bar {height:66px;letter-spacing:-.03em;font-size:19px}
+button,input {font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:white}
+button {cursor:pointer;min-height:44px;padding:8px 15px;font-weight:650;font-size:14px}
+.bar button {background:transparent;border-color:#72918c}
+button:hover {box-shadow:inset 0 0 0 2px currentColor}
+.intro {padding:44px 0 26px}
+.label {font:700 12px/1.4 ui-monospace,monospace;color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
+h1,h2,.price {letter-spacing:-.045em;line-height:1.08}
+h1 {font-size:clamp(34px,6vw,62px);margin:10px 0}
+.location,figcaption,.minor,footer,dt small,.measure p,.zoneRow div {color:var(--muted)}
+nav {justify-content:flex-start;gap:32px;border-block:1px solid var(--line)}
+a {color:var(--teal);text-underline-offset:3px}
+nav a {text-decoration:none;color:var(--ink);font-weight:650;padding:13px 0}
+nav a:hover {color:var(--teal);text-decoration:underline}
+section {padding:42px 0 22px;scroll-margin-top:6px}
+.overview,.pair {display:grid;gap:30px;grid-template-columns:1.15fr 1fr}
+.overview {align-items:center;padding-top:26px}
+.photo {position:relative;overflow:hidden;border-radius:14px;background:#e0e8e2}
+img {display:block;width:100%;height:auto}
+.photo button {position:absolute;bottom:12px;right:12px;background:var(--ink);color:white;border:none}
+figcaption {font-size:12px;margin-top:7px}
+.zone {position:absolute;inset:0}
+.main {background:rgba(15,218,198,.27);clip-path:polygon(20.7% 16.9%,86% 35.3%,79.6% 63.4%,55.5% 56.5%,53.5% 67.6%,32.4% 62.2%,31% 68.8%,16.7% 65%,17.7% 59.5%,11.3% 57.8%)}
+.low {background:rgba(248,170,23,.58);clip-path:polygon(55.5% 56.5%,78.7% 63%,76.1% 75.8%,51% 68.7%,51.2% 67.1%,53.5% 67.6%)}
+.pin {background:var(--teal);color:white;border-radius:50%;display:grid;place-items:center;width:30px;height:30px;font-size:15px}
+.photo .pin {position:absolute;left:34%;top:30%;border:2px solid white;box-shadow:0 2px 5px #0004}
+.pin.b {background:#ffbd52;color:#412c06;left:62%;top:61%}
+h2 {font-size:clamp(30px,4vw,42px);margin:9px 0 18px}
+.measure h2 {font-size:clamp(48px,6vw,68px);margin-bottom:0}
+h2 small,.price span {font-size:.5em;letter-spacing:-.03em}
+.measure p {margin:4px 0 20px}
+.zoneRow {gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.zoneRow div {flex:1;font-size:14px}
+.zoneRow strong {color:var(--ink);font-size:16px}
+p.note {font-size:15px;border-left:3px solid #edaf45;padding-left:13px;margin:12px 0 0}
+details {border-block:1px solid var(--line);padding:2px 0}
+summary {font-weight:650;cursor:pointer;padding:15px 0}
+details[open] {padding-bottom:18px}
+details p+p,p+p {margin-top:12px}
+.pair {grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+article,blockquote {background:#e3efea;border-radius:12px;padding:24px}
+article+article {background:var(--ink);color:white}
+h3 {font-size:18px;letter-spacing:-.02em}
+.price {font-weight:700;font-size:40px;margin:9px 0 16px}
+blockquote {margin:20px 0;background:transparent;border-left:3px solid var(--teal);padding:4px 18px;border-radius:0;font:italic 20px/1.45 Georgia,serif}
+.minor,footer,dt small {font-size:14px}
+form {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0;align-items:end}
+label {font-size:14px;font-weight:600;min-width:0}
+input {display:block;padding:10px 12px;width:100%;margin-top:5px;font-size:17px}
+input:invalid {border-color:#b73218;background:#fff1ef}
+#error {color:#942514}
+form button {justify-self:start}
+.costs {background:white;padding:8px 24px 24px;border-radius:14px;border:1px solid var(--line);margin-bottom:16px}
+.costs h3 {margin:20px 0 10px;color:var(--teal)}
+dl {display:grid;grid-template-columns:1fr auto}
+dt,dd {padding:10px 0;margin:0;border-top:1px solid #e0e7e3}
+dt small {display:block}
+dd {text-align:right;padding-left:12px}
+.sum,.grand {font-weight:700}
+.grand {font-size:21px;color:var(--teal);border-color:var(--teal);padding-bottom:0}
+.minor+details {margin-top:22px}
+ul {list-style:none;margin:0;padding:0}
+li {padding:14px 0;border-top:1px solid var(--line)}
+footer.wrap {padding-block:32px}
+@media (max-width:730px) {
+  .wrap {width:100%;padding-inline:20px}
+  .intro {padding:25px 0 18px}
+  .bar {height:60px;font-size:17px}
+  nav {justify-content:space-between;gap:6px;font-size:14px}
+  .overview,.pair {grid-template-columns:1fr;gap:18px}
+  section {padding:32px 0 18px}
+  .overview {padding-top:18px}
+  .photo {max-height:360px}
+  .photo img {max-height:360px;object-fit:fill}
+  figure {max-width:406px;width:100%;margin:auto}
+  form {grid-template-columns:repeat(2,1fr);gap:12px}
+  article,.costs {padding:18px}
+  .costs {font-size:15px;padding-top:2px}
+  .zoneRow {gap:9px}
+  .zoneRow strong {font-size:15px}
+  .grand {font-size:18px}
+  .label {font-size:11px}
+  .photo button {bottom:8px;right:8px}
+}
+@media print {
+  @page {margin:.45in;size:letter}
+  :root {background:white;font-size:10pt;print-color-adjust:exact}
+  .wrap {width:100%;padding:0}
+  nav,button,form,details,footer,blockquote,.minor,figcaption,section>p:not(.note),#scope {display:none}
+  header,.bar,.intro,section {padding:0;background:white;color:var(--ink);height:auto}
+  .bar,.label,.location,.measure p {font-size:9pt}
+  h1 {font-size:22pt;margin:4px 0}
+  h2,.measure h2,.price {font-size:16pt;margin:4px 0}
+  .overview,.pair {display:grid;grid-template-columns:1fr 1fr;margin:10px 0;gap:14px}
+  figure {width:200px}
+  .zoneRow {padding:4px 0}
+  .zoneRow div,.zoneRow strong,h3,.costs h3 {font-size:10pt}
+  .measure p,p.note {margin:2px 0}
+  .pair article,.costs {padding:7px 12px}
+  .pair article p,.costs,dt small {font-size:9pt;line-height:1.2}
+  article p+p {margin-top:3px}
+  .costs h3 {margin:4px 0}
+  dt,dd {padding:2px 0}
+  .grand {font-size:11pt}
+}
+@media print {
+  @page {margin:.35in}
+  .overview {padding:0;grid-template-columns:220px 1fr;margin:6px 0}
+  .measure p.note {font-size:9pt}
+  .zoneRow {line-height:1.2}
+  .costs {padding-block:4px}
+  dt,dd {padding:1.5px 0}
+  .pair {margin:5px 0}
+  .label {line-height:1.15}
+  .photo #zones[hidden] {display:block}
+}
