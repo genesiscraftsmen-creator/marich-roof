@@ -8,25 +8,29 @@ function updateEstimate() {
   byId('error').hidden = inputs.checkValidity();
   if (!byId('error').hidden) return;
 
-  const { waste, bundle, days, wage, burden, solar } = Object.fromEntries(
+  const { waste, bundle, labor: roofing, employer, solar } = Object.fromEntries(
     Array.from(new FormData(inputs), ([key, value]) => [key, Number(value)])
   );
   const fieldArea = 2580 * (1 + waste / 100);
   const bundles = Math.ceil(fieldArea / 33.33);
   const field = Math.round(bundles * bundle);
   const materials = field + 750 + 1050 + 1350 + 1300 + 1050;
-  const hours = 4 * days * 8;
-  const wages = Math.round(hours * wage);
-  const load = Math.round(wages * burden / 100);
-  const labor = wages + load;
-  const direct = materials + labor + 1500 + 820;
+  const work = Math.round(roofing);
+  const labor = work + Math.round(employer);
+  const subtotal = materials + labor;
+  const direct = subtotal + 1500 + 820;
+  const directSolar = direct + Math.round(solar);
   const base = Math.round(direct / 0.75);
   const margin = base - direct;
   const all = base + Math.round(solar);
 
-  byId('qty').textContent = bundles + ' bundles · ' + (fieldArea / 100).toFixed(2) + ' squares with waste';
-  byId('hours').textContent = '4 workers · ' + Number(hours.toFixed(2)) + ' person-hours';
-  const prices = { field, materials, wages, load, labor, direct, margin, base, pv: solar, all, quote: base, total: all };
+  byId('qty').textContent = bundles + ' bundles at $' + bundle + ' · ' + waste + '% waste';
+  const prices = {
+    field, materials, work, employer, labor, subtotal, direct, directSolar, margin, base, all,
+    topMaterials: materials, calcMaterials: materials, topLabor: labor, headline: direct,
+    withSolar: directSolar, pv: solar, licensedSolar: solar, licensedDirect: direct
+  };
+  byId('topSolar').textContent = '+' + dollars.format(solar);
   for (const [id, value] of Object.entries(prices)) {
     byId(id).textContent = dollars.format(value);
   }

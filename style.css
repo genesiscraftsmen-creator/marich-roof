@@ -21,7 +21,7 @@ button {cursor:pointer;min-height:44px;padding:8px 15px;font-weight:650;font-siz
 button:hover {box-shadow:inset 0 0 0 2px currentColor}
 .intro {padding:44px 0 26px}
 .label {font:700 12px/1.4 ui-monospace,monospace;color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
-h1,h2,.price {letter-spacing:-.045em;line-height:1.08}
+h1,h2 {letter-spacing:-.045em;line-height:1.08}
 h1 {font-size:clamp(34px,6vw,62px);margin:10px 0}
 .location,figcaption,.minor,footer,dt small,.measure p,.zoneRow div {color:var(--muted)}
 nav {justify-content:flex-start;gap:32px;border-block:1px solid var(--line)}
@@ -29,7 +29,7 @@ a {color:var(--teal);text-underline-offset:3px}
 nav a {text-decoration:none;color:var(--ink);font-weight:650;padding:13px 0}
 nav a:hover {color:var(--teal);text-decoration:underline}
 section {padding:42px 0 22px;scroll-margin-top:6px}
-.overview,.pair {display:grid;gap:30px;grid-template-columns:1.15fr 1fr}
+.overview {display:grid;gap:30px;grid-template-columns:1.15fr 1fr}
 .overview {align-items:center;padding-top:26px}
 .photo {position:relative;overflow:hidden;border-radius:14px;background:#e0e8e2}
 img {display:block;width:100%;height:auto}
@@ -43,7 +43,7 @@ figcaption {font-size:12px;margin-top:7px}
 .pin.b {background:#ffbd52;color:#412c06;left:62%;top:61%}
 h2 {font-size:clamp(30px,4vw,42px);margin:9px 0 18px}
 .measure h2 {font-size:clamp(48px,6vw,68px);margin-bottom:0}
-h2 small,.price span {font-size:.5em;letter-spacing:-.03em}
+h2 small {font-size:.5em;letter-spacing:-.03em}
 .measure p {margin:4px 0 20px}
 .zoneRow {gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .zoneRow div {flex:1;font-size:14px}
@@ -53,12 +53,7 @@ details {border-block:1px solid var(--line);padding:2px 0}
 summary {font-weight:650;cursor:pointer;padding:15px 0}
 details[open] {padding-bottom:18px}
 details p+p,p+p {margin-top:12px}
-.pair {grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
-article,blockquote {background:#e3efea;border-radius:12px;padding:24px}
-article+article {background:var(--ink);color:white}
 h3 {font-size:18px;letter-spacing:-.02em}
-.price {font-weight:700;font-size:40px;margin:9px 0 16px}
-blockquote {margin:20px 0;background:transparent;border-left:3px solid var(--teal);padding:4px 18px;border-radius:0;font:italic 20px/1.45 Georgia,serif}
 .minor,footer,dt small {font-size:14px}
 form {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0;align-items:end}
 label {font-size:14px;font-weight:600;min-width:0}
@@ -67,7 +62,6 @@ input:invalid {border-color:#b73218;background:#fff1ef}
 #error {color:#942514}
 form button {justify-self:start}
 .costs {background:white;padding:8px 24px 24px;border-radius:14px;border:1px solid var(--line);margin-bottom:16px}
-.costs h3 {margin:20px 0 10px;color:var(--teal)}
 dl {display:grid;grid-template-columns:1fr auto}
 dt,dd {padding:10px 0;margin:0;border-top:1px solid #e0e7e3}
 dt small {display:block}
@@ -83,14 +77,14 @@ footer.wrap {padding-block:32px}
   .intro {padding:25px 0 18px}
   .bar {height:60px;font-size:17px}
   nav {justify-content:space-between;gap:6px;font-size:14px}
-  .overview,.pair {grid-template-columns:1fr;gap:18px}
+  .overview {grid-template-columns:1fr;gap:18px}
   section {padding:32px 0 18px}
   .overview {padding-top:18px}
   .photo {max-height:360px}
   .photo img {max-height:360px;object-fit:fill}
   figure {max-width:406px;width:100%;margin:auto}
   form {grid-template-columns:repeat(2,1fr);gap:12px}
-  article,.costs {padding:18px}
+  .costs {padding:18px}
   .costs {font-size:15px;padding-top:2px}
   .zoneRow {gap:9px}
   .zoneRow strong {font-size:15px}
@@ -98,35 +92,84 @@ footer.wrap {padding-block:32px}
   .label {font-size:11px}
   .photo button {bottom:8px;right:8px}
 }
-@media print {
-  @page {margin:.45in;size:letter}
-  :root {background:white;font-size:10pt;print-color-adjust:exact}
-  .wrap {width:100%;padding:0}
-  nav,button,form,details,footer,blockquote,.minor,figcaption,section>p:not(.note),#scope {display:none}
-  header,.bar,.intro,section {padding:0;background:white;color:var(--ink);height:auto}
-  .bar,.label,.location,.measure p {font-size:9pt}
-  h1 {font-size:22pt;margin:4px 0}
-  h2,.measure h2,.price {font-size:16pt;margin:4px 0}
-  .overview,.pair {display:grid;grid-template-columns:1fr 1fr;margin:10px 0;gap:14px}
-  figure {width:200px}
-  .zoneRow {padding:4px 0}
-  .zoneRow div,.zoneRow strong,h3,.costs h3 {font-size:10pt}
-  .measure p,p.note {margin:2px 0}
-  .pair article,.costs {padding:7px 12px}
-  .pair article p,.costs,dt small {font-size:9pt;line-height:1.2}
-  article p+p {margin-top:3px}
-  .costs h3 {margin:4px 0}
-  dt,dd {padding:2px 0}
-  .grand {font-size:11pt}
+.summary {
+  display:grid;
+  grid-template-columns:1fr 1fr 2fr;
+  align-items:center;
+  background:var(--ink);
+  border-radius:14px;
+  padding:18px 24px;
+  gap:16px;
+  color:white;
+}
+.summary h2 {font-size:clamp(30px,4vw,43px);margin:6px 0}
+.summary .label {color:#91e7d0}
+.summary p {font-size:14px;color:#dcece9}
+.summary dt,.summary dd {border-color:#466065;padding:5px 0}
+.summary dd {padding-left:8px}
+.summary dt:first-child,.summary dd:nth-child(2),.costs dt:first-child,.costs dd:nth-child(2) {border:none}
+.context {font-size:15px;margin:14px 0}
+#method,#calculator,#scope,#licensed {border-top:1px solid var(--line);margin-top:16px}
+h3 {margin:24px 0 8px}
+.planGrid {display:grid;align-items:center;gap:30px;grid-template-columns:1fr 1fr;margin:20px 0}
+.plan {display:grid;aspect-ratio:70.69/43.74;grid-template-columns:7.22fr 15.02fr 20.6fr 26.4fr 1.45fr;grid-template-rows:26.43fr 17.31fr}
+.plan span {display:grid;place-items:center;font-weight:bold;border:1px solid var(--paper);background:var(--teal);color:white}
+.plan span:first-child {grid-column:1/-1}
+.plan span:nth-child(2) {height:72.39%}
+.plan span:nth-child(4) {height:63.78%}
+.plan span:last-child {height:71.52%;background:#ffbd52;color:#412c06}
+.widthLine {text-align:center;border:solid var(--ink);border-width:0 1px 1px;font-size:14px;margin-bottom:6px}
+table {width:100%;border-collapse:collapse;font-size:15px}
+caption {text-align:left;font-weight:700;margin-bottom:8px}
+th,td {border-bottom:1px solid var(--line);text-align:right;padding:7px 0}
+th:first-child {text-align:left}
+tfoot,.sum {font-weight:700}
+.samples,.math,.licensedCosts {margin:18px 0}
+.licensedCosts {border:1px solid var(--line);background:white;border-radius:12px;padding:12px 20px 20px}
+.licensedCosts dt:first-child,.licensedCosts dd:nth-child(2) {border:none}
+@media(max-width:830px) {
+  .summary {grid-template-columns:1fr 1fr;padding:18px;gap:12px}
+  .summary dl {grid-column:1/-1;font-size:15px}
+  .summary dt:first-child,.summary dd:nth-child(2) {border-top:1px solid #466065;padding-top:12px}
+  .summary p {font-size:13px}
+  .planGrid {grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:375px) {
+  .summary {padding:14px;gap:8px}
+  .summary h2 {font-size:26px}
+  .summary .label {font-size:10px}
+  .summary p {font-size:12px}
+  .summary dl,nav a,.math {font-size:13px}
+  .math small {font-size:12px}
+  .plan span {font-size:13px}
 }
 @media print {
-  @page {margin:.35in}
-  .overview {padding:0;grid-template-columns:220px 1fr;margin:6px 0}
-  .measure p.note {font-size:9pt}
-  .zoneRow {line-height:1.2}
-  .costs {padding-block:4px}
-  dt,dd {padding:1.5px 0}
-  .pair {margin:5px 0}
-  .label {line-height:1.15}
+  @page {margin:.45in;size:letter}
+  :root {font-size:10pt;line-height:1.3;background:white;print-color-adjust:exact}
+  .wrap {width:100%;padding:0}
+  nav,button,form,details,footer,#calculator h3,#calculator h3+p,#calculator dl,#calculator .minor,#bid a {display:none}
+  header,.bar,.intro,section {padding:0;background:white;color:var(--ink);height:auto}
+  .bar,.label,.location,.measure p,.minor,dt small,.context,.summary p,figcaption {font-size:9pt}
+  .intro,.context {margin:8px 0}
+  h1 {font-size:21pt;margin:3px 0}
+  h2,.measure h2,.summary h2 {font-size:17pt;margin:4px 0}
+  h3 {font-size:12pt;margin:13px 0 4px}
+  .summary {grid-template-columns:1fr 1fr 2fr;padding:10px 15px;gap:10px;background:var(--ink)}
+  .summary dl {grid-column:auto;font-size:9pt}
+  .summary dt,.summary dd,dt,dd {padding:3px 0}
+  .summary dt:first-child,.summary dd:nth-child(2) {border:none;padding-top:0}
+  .overview,.planGrid {display:grid;grid-template-columns:260px 1fr;margin:14px 0;gap:22px;padding:0}
+  .zoneRow {padding:4px 0}
+  .zoneRow div,.zoneRow strong,p.note {font-size:10pt}
+  .measure p,p.note {margin:5px 0}
+  .costs {padding:5px 12px;margin-bottom:6px}
+  #calculator,#method {break-before:page;margin-top:0;border:none}
+  .samples,.math {margin:10px 0}
+  table {font-size:10pt}
+  th,td {padding:4px 0}
+  #scope,#licensed {margin:12px 0 0;padding-top:10px}
+  #scope li {padding:6px 0}
+  .licensedCosts {margin:8px 0;padding:5px 12px 10px}
+  .grand {font-size:12pt}
   .photo #zones[hidden] {display:block}
 }
